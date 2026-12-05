@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
-  --bg: #0b0b0f;
-  --bg-hover: #141419;
+  --bg: #000;
+  --bg-hover: #0a0a0c;
   --fg: #f5f5f7;
   --on-fg: #000;
   --muted: #a1a1a6;
@@ -15,8 +15,8 @@
   --ghost-hover: rgb(255 255 255 / .16);
   --ghost-line: rgb(255 255 255 / .3);
   --glow: rgb(255 255 255 / .18);
-  --h1-a: #ffffff;
-  --h1-b: #b8bec8;
+  --h1-a: #fff;
+  --h1-b: #9aa4b5;
   --blue: #2997ff;
   --red: #e5383b;
   --warm: #ffb066;
@@ -25,8 +25,8 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f5f0;
-  --bg-hover: #efebe2;
+  --bg: #fbfbfd;
+  --bg-hover: #f2f2f5;
   --fg: #1d1d1f;
   --on-fg: #fff;
   --muted: #515154;
@@ -35,7 +35,7 @@
   --line-strong: rgb(0 0 0 / .2);
   --card: #fff;
   --card-hover: #fff;
-  --glass: rgb(247 245 240 / .78);
+  --glass: rgb(251 251 253 / .72);
   --ghost: rgb(255 255 255 / .55);
   --ghost-hover: rgb(255 255 255 / .85);
   --ghost-line: rgb(0 0 0 / .18);
@@ -47,8 +47,8 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
-    --bg: #f7f5f0;
-    --bg-hover: #efebe2;
+    --bg: #fbfbfd;
+    --bg-hover: #f2f2f5;
     --fg: #1d1d1f;
     --on-fg: #fff;
     --muted: #515154;
@@ -57,7 +57,7 @@
     --line-strong: rgb(0 0 0 / .2);
     --card: #fff;
     --card-hover: #fff;
-    --glass: rgb(247 245 240 / .78);
+    --glass: rgb(251 251 253 / .72);
     --ghost: rgb(255 255 255 / .55);
     --ghost-hover: rgb(255 255 255 / .85);
     --ghost-line: rgb(0 0 0 / .18);
@@ -221,67 +221,4 @@ section[id], footer[id] { scroll-margin-top: 64px; }
   .pillars { grid-template-columns: 1fr; }
   .app-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .phone { width: 170px; height: 340px; }
-}
-
-/* ===== Ten15 brand: brushed steel + gold, sunrise over the mountains ===== */
-:root { --gold-1: #ffe08a; --gold-2: #f2b632; --gold-3: #c97c12; --sunrise: #ff8a3d; --dusk: #4b3a8a; --steel: #c9ced6; --gold-ink: #f2b632; }
-:root[data-theme="light"] { --gold-ink: #a8650a; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --gold-ink: #a8650a; } }
-
-.mark-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
-.brand { letter-spacing: .14em; }
-
-.hero {
-  background:
-    radial-gradient(42% 38% at 50% 40%, rgb(242 182 50 / .22), transparent 70%),
-    radial-gradient(70% 50% at 50% 100%, rgb(255 138 61 / .45), transparent 70%),
-    radial-gradient(90% 60% at 50% 105%, rgb(75 58 138 / .55), transparent 75%),
-    var(--bg);
-}
-.hero::before { display: none; }
-.hero::after { height: 40px; }
-.hero-copy { padding: 6rem 0 14rem; }
-.hero h1 { margin: 0 auto; line-height: 0; }
-.logo {
-  width: min(440px, 78vw); height: auto; border-radius: 50%;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 66%, transparent 71%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 66%, transparent 71%);
-  filter: drop-shadow(0 0 40px rgb(242 182 50 / .35));
-}
-.badge {
-  display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.25rem; padding: .55rem 1.1rem; border-radius: 999px;
-  border: 1px solid rgb(242 182 50 / .45); background: rgb(242 182 50 / .08); color: var(--fg); font-size: .95rem;
-}
-.badge strong { color: var(--gold-ink); font-weight: 600; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 4px rgb(48 209 88 / .2); }
-.hero .lede { margin-top: 1.25rem; }
-
-.ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 26vh; min-height: 140px; z-index: 0; }
-.ridge-far { fill: #1d1830; opacity: .9; }
-.ridge-near { fill: var(--bg); }
-:root[data-theme="light"] .ridge-far { fill: #c9b9d8; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .ridge-far { fill: #c9b9d8; } }
-
-.cta { background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3)); color: #1a1206; font-weight: 600; }
-.cta:hover { box-shadow: 0 0 40px rgb(242 182 50 / .4); }
-.cta.ghost { background: var(--ghost); color: var(--fg); font-weight: 500; }
-
-.section-title {
-  background: linear-gradient(180deg, var(--h1-a) 25%, var(--h1-b)); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.pillars { border-color: rgb(242 182 50 / .25); }
-.pillar svg { stroke: var(--gold-ink); }
-.eyebrow { color: var(--gold-ink); }
-
-.app-card { border-color: rgb(242 182 50 / .25); background: linear-gradient(160deg, rgb(242 182 50 / .06), var(--card) 40%); }
-.phone-screen { background: radial-gradient(80% 50% at 50% 100%, rgb(255 138 61 / .55), transparent 70%), radial-gradient(90% 40% at 50% 110%, rgb(75 58 138 / .7), transparent 75%), #0b0b0f; }
-.phone-logo { width: 64px; height: 64px; border-radius: 50%; margin-bottom: .25rem; }
-.phone-time { background: linear-gradient(180deg, #fff, #b8bec8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-.footer { border-top-color: rgb(242 182 50 / .25); }
-.footer a:hover { color: var(--gold-ink); }
-
-@media (max-width: 640px) {
-  .hero-copy { padding: 5.5rem 0 9rem; }
-  .badge { font-size: .85rem; }
 }

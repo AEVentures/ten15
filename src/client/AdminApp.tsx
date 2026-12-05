@@ -32,7 +32,7 @@ export function AdminApp({ onLogout }: { onLogout: () => void }) {
   return (
     <main className="app-shell admin-shell">
       <header className="app-header">
-        <div className="app-brand"><img src="/apple-touch-icon.png" alt="" /> <span>TEN15 ADMIN</span></div>
+        <div className="app-brand"><span className="mark" aria-hidden="true">✝</span> <span>Ten15 Admin</span></div>
         <button className="text-button" type="button" onClick={() => void logout()}>Sign out</button>
       </header>
       {error && <p className="error-card">{error}</p>}

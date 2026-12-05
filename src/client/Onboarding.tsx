@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { FaithStatus, GroupInterest } from '../shared/types';
 import { api, ApiClientError, type IntakeResult } from './api';
 
@@ -27,6 +27,11 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<IntakeResult | null>(null);
+  const modePanelRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (mode !== 'welcome') modePanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [mode]);
 
   async function submitIntake(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -89,7 +94,7 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
     return (
       <main className="shell narrow">
         <section className="card hero-card">
-          <img src="/apple-touch-icon.png" alt="Ten15" className="brand-mark" />
+          <span className="mark large-mark" aria-hidden="true">✝</span>
           <p className="eyebrow">Request received</p>
           <h1>Save your access now.</h1>
           <p>{result.message}</p>
@@ -107,10 +112,9 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
   return (
     <main className="shell">
       <section className="hero-card card">
-        <img src="/logo.jpg" alt="Ten15 Men's Prayer Group" className="hero-logo" />
-        <p className="eyebrow">By men, for men</p>
-        <h1>Life sometimes feels impossible. You are not alone.</h1>
-        <p className="lede">Ten15 is a daily, Christ-centered brotherhood: quick prayer, honest conversation, discipleship, and support at 10:15 AM Eastern.</p>
+        <p className="eyebrow">Ten15 Men's Prayer Group</p>
+        <h1><span className="time-mark">10:15</span><span className="hero-title">You are not alone.</span></h1>
+        <p className="lede">Life sometimes feels impossible. Ten15 is a daily, Christ-centered brotherhood: quick prayer, honest conversation, discipleship, and support every morning at 10:15 AM Eastern.</p>
         <div className="crisis-banner">
           <strong>If you might harm yourself or someone else, call or text 988 now.</strong>
           <span>If there is immediate danger, call 911.</span>
@@ -127,7 +131,7 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
       </section>
 
       {mode === 'intake' && (
-        <section className="card">
+        <section className="card" ref={modePanelRef}>
           <p className="eyebrow">Step 1</p>
           <h2>Where do you need brotherhood?</h2>
           <div className="interest-grid">
@@ -171,7 +175,7 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
       )}
 
       {mode === 'login' && (
-        <section className="card narrow-card">
+        <section className="card narrow-card" ref={modePanelRef}>
           <p className="eyebrow">Member sign in</p>
           <h2>Welcome back.</h2>
           <form onSubmit={submitLogin} className="form-grid single">
@@ -184,7 +188,7 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
       )}
 
       {mode === 'admin' && (
-        <section className="card narrow-card">
+        <section className="card narrow-card" ref={modePanelRef}>
           <p className="eyebrow">Leader/admin access</p>
           <h2>Review and assignment.</h2>
           <form onSubmit={submitAdminLogin} className="form-grid single">

@@ -9,4 +9,5 @@ worker-configuration.d.ts
 coverage/
 test-results/
 playwright-report/
+.playwright-mcp/
 .DS_Store
