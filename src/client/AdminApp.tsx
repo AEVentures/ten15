@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { Group, GroupInterest, PrayerRequest, Testimony } from '../shared/types';
 import { api, type AdminIntake } from './api';
+import { ThemePicker } from './ThemePicker';
 
 export function AdminApp({ onLogout }: { onLogout: () => void }) {
   const [intakes, setIntakes] = useState<AdminIntake[]>([]);
@@ -33,7 +34,7 @@ export function AdminApp({ onLogout }: { onLogout: () => void }) {
     <main className="app-shell admin-shell">
       <header className="app-header">
         <div className="app-brand"><span className="mark" aria-hidden="true">✝</span> <span>Ten15 Admin</span></div>
-        <button className="text-button" type="button" onClick={() => void logout()}>Sign out</button>
+        <div className="header-actions"><ThemePicker /><button className="text-button" type="button" onClick={() => void logout()}>Sign out</button></div>
       </header>
       {error && <p className="error-card">{error}</p>}
       <section className="admin-grid">

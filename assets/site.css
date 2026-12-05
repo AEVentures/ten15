@@ -1,28 +1,4 @@
-:root {
-  color-scheme: dark;
-  --bg: #000;
-  --bg-hover: #0a0a0c;
-  --fg: #f5f5f7;
-  --on-fg: #000;
-  --muted: #a1a1a6;
-  --dim: #6e6e73;
-  --line: rgb(255 255 255 / .1);
-  --line-strong: rgb(255 255 255 / .22);
-  --card: rgb(255 255 255 / .04);
-  --card-hover: rgb(255 255 255 / .06);
-  --glass: rgb(0 0 0 / .55);
-  --ghost: rgb(255 255 255 / .08);
-  --ghost-hover: rgb(255 255 255 / .16);
-  --ghost-line: rgb(255 255 255 / .3);
-  --glow: rgb(255 255 255 / .18);
-  --h1-a: #fff;
-  --h1-b: #9aa4b5;
-  --blue: #2997ff;
-  --red: #e5383b;
-  --warm: #ffb066;
-  --radius: 22px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
-}
+:root,
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #fbfbfd;
@@ -43,29 +19,80 @@
   --h1-a: #1d1d1f;
   --h1-b: #5b6475;
   --blue: #0071e3;
+  --red: #e5383b;
+  --sun-warm: rgb(255 176 102 / .32);
+  --sun-cool: rgb(0 113 227 / .16);
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #fbfbfd;
-    --bg-hover: #f2f2f5;
-    --fg: #1d1d1f;
-    --on-fg: #fff;
-    --muted: #515154;
-    --dim: #86868b;
-    --line: rgb(0 0 0 / .09);
-    --line-strong: rgb(0 0 0 / .2);
-    --card: #fff;
-    --card-hover: #fff;
-    --glass: rgb(251 251 253 / .72);
-    --ghost: rgb(255 255 255 / .55);
-    --ghost-hover: rgb(255 255 255 / .85);
-    --ghost-line: rgb(0 0 0 / .18);
-    --glow: rgb(0 0 0 / .12);
-    --h1-a: #1d1d1f;
-    --h1-b: #5b6475;
-      --blue: #0071e3;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000;
+  --bg-hover: #0a0a0c;
+  --fg: #f5f5f7;
+  --on-fg: #000;
+  --muted: #a1a1a6;
+  --dim: #6e6e73;
+  --line: rgb(255 255 255 / .1);
+  --line-strong: rgb(255 255 255 / .22);
+  --card: rgb(255 255 255 / .04);
+  --card-hover: rgb(255 255 255 / .06);
+  --glass: rgb(0 0 0 / .55);
+  --ghost: rgb(255 255 255 / .08);
+  --ghost-hover: rgb(255 255 255 / .16);
+  --ghost-line: rgb(255 255 255 / .3);
+  --glow: rgb(255 255 255 / .18);
+  --h1-a: #fff;
+  --h1-b: #9aa4b5;
+  --blue: #2997ff;
+  --sun-warm: rgb(255 158 74 / .55);
+  --sun-cool: rgb(41 151 255 / .35);
+}
+:root[data-theme="sanctuary"] {
+  color-scheme: light;
+  --bg: #fffaf1;
+  --bg-hover: #f7efe0;
+  --fg: #2a2115;
+  --on-fg: #fffaf1;
+  --muted: #746a57;
+  --dim: #9a8d73;
+  --line: rgb(91 68 24 / .14);
+  --line-strong: rgb(91 68 24 / .28);
+  --card: #fffdf8;
+  --card-hover: #fffdf8;
+  --glass: rgb(255 250 241 / .78);
+  --ghost: rgb(122 89 32 / .07);
+  --ghost-hover: rgb(122 89 32 / .13);
+  --ghost-line: rgb(122 89 32 / .24);
+  --glow: rgb(184 134 47 / .2);
+  --h1-a: #2a2115;
+  --h1-b: #967231;
+  --blue: #9d721f;
+  --sun-warm: rgb(216 178 90 / .42);
+  --sun-cool: rgb(255 232 176 / .58);
+}
+:root[data-theme="holiday"] {
+  color-scheme: dark;
+  --bg: #07120d;
+  --bg-hover: #0c1d15;
+  --fg: #fff8e8;
+  --on-fg: #07120d;
+  --muted: #c9bfa8;
+  --dim: #8f9a8d;
+  --line: rgb(255 248 226 / .12);
+  --line-strong: rgb(255 248 226 / .24);
+  --card: rgb(255 255 255 / .045);
+  --card-hover: rgb(255 255 255 / .07);
+  --glass: rgb(7 18 13 / .68);
+  --ghost: rgb(255 248 226 / .08);
+  --ghost-hover: rgb(255 248 226 / .15);
+  --ghost-line: rgb(255 248 226 / .27);
+  --glow: rgb(216 178 90 / .24);
+  --h1-a: #fffef8;
+  --h1-b: #a7c7b4;
+  --blue: #d64045;
+  --sun-warm: rgb(214 64 69 / .34);
+  --sun-cool: rgb(38 140 90 / .28);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -139,8 +166,8 @@ main > section:not(.hero) { width: min(1040px, 100% - 2rem); margin-inline: auto
 
 @media (max-width: 640px) {
   .brand { font-size: .8rem; letter-spacing: .15em; }
-  .nav { padding-inline: .5rem; }
-  .nav nav a { padding: .6rem .5rem; }
+  .nav { padding-inline: .75rem; }
+  .nav nav a { display: none; }
   .cta { min-width: 0; width: 100%; }
 }
 
@@ -150,33 +177,33 @@ main > section:not(.hero) { width: min(1040px, 100% - 2rem); margin-inline: auto
 }
 section[id], footer[id] { scroll-margin-top: 64px; }
 
-/* theme toggle */
-.theme-toggle {
-  display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: .25rem;
-  border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, background .2s;
+/* theme picker */
+.theme-select {
+  width: auto;
+  min-height: 44px;
+  margin-left: .25rem;
+  padding: 0 .8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--ghost);
+  color: var(--fg);
+  font: inherit;
+  font-size: .82rem;
 }
-.theme-toggle:hover { color: var(--fg); background: var(--card); }
-.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.theme-toggle .moon { display: none; }
-:root[data-theme="light"] .theme-toggle .sun { display: none; }
-:root[data-theme="light"] .theme-toggle .moon { display: block; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .theme-toggle .sun { display: none; }
-  :root:not([data-theme="dark"]) .theme-toggle .moon { display: block; }
-}
+.theme-select:hover { background: var(--ghost-hover); }
 .nav nav { align-items: center; }
 
 /* hero — sunrise */
 .hero {
   position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden;
   background:
-    radial-gradient(60% 45% at 50% 108%, rgb(255 158 74 / .55), transparent 70%),
-    radial-gradient(90% 60% at 50% 115%, rgb(41 151 255 / .35), transparent 70%),
+    radial-gradient(60% 45% at 50% 108%, var(--sun-warm), transparent 70%),
+    radial-gradient(90% 60% at 50% 115%, var(--sun-cool), transparent 70%),
     var(--bg);
 }
 .hero::before {
   content: ""; position: absolute; left: 50%; bottom: -46vmin; width: 92vmin; height: 92vmin; transform: translateX(-50%);
-  border-radius: 50%; border: 1px solid var(--line-strong); box-shadow: 0 0 120px rgb(255 176 102 / .25) inset;
+  border-radius: 50%; border: 1px solid var(--line-strong); box-shadow: 0 0 120px var(--sun-warm) inset;
 }
 .hero-copy { position: relative; z-index: 1; width: min(900px, 100% - 2rem); padding: 7rem 0 16vh; }
 .eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .32em; font-size: .72rem; font-weight: 500; }

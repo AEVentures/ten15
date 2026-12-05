@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { Dashboard, PrayerRequest, ResourceItem, Testimony } from '../shared/types';
 import { api, ApiClientError, type GroupMessage } from './api';
+import { ThemePicker } from './ThemePicker';
 
 type Tab = 'today' | 'prayer' | 'group' | 'stories' | 'resources' | 'help';
 
@@ -44,7 +45,7 @@ export function MemberApp({ onLogout }: { onLogout: () => void }) {
     <main className="app-shell">
       <header className="app-header">
         <div className="app-brand"><span className="mark" aria-hidden="true">✝</span> <span>Ten15</span></div>
-        <button className="text-button" type="button" onClick={() => void logout()}>Sign out</button>
+        <div className="header-actions"><ThemePicker /><button className="text-button" type="button" onClick={() => void logout()}>Sign out</button></div>
       </header>
 
       <nav className="tabs" aria-label="Member sections">

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ten15-shell-v2';
-const SHELL_URLS = ['/', '/manifest.webmanifest', '/favicon.svg', '/apple-touch-icon.png'];
+const CACHE_NAME = 'ten15-shell-v3';
+const SHELL_URLS = ['/', '/manifest.webmanifest', '/favicon.svg', '/apple-touch-icon.png', '/theme-boot.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_URLS)).then(() => self.skipWaiting()));

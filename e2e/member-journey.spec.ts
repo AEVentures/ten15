@@ -11,6 +11,15 @@ test('member onboarding, admin assignment, group chat, and prayer flow', async (
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /you are not alone/i })).toBeVisible();
   await expect(page.getByText(/call or text 988 now/i)).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  for (const theme of ['dark', 'sanctuary', 'holiday', 'light']) {
+    await page.getByLabel('Theme').selectOption(theme);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  }
+  await page.getByLabel('Theme').selectOption('sanctuary');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'sanctuary');
+  await page.getByLabel('Theme').selectOption('light');
 
   await page.getByRole('button', { name: 'Request to join' }).click();
   await page.getByLabel('First name').fill('E2E');
@@ -71,4 +80,12 @@ test('member onboarding, admin assignment, group chat, and prayer flow', async (
   await prayerCard.getByRole('checkbox').check();
   await prayerCard.getByRole('button', { name: 'Add' }).click();
   await expect(prayerCard.getByText(/Praise: God provided encouragement today/)).toBeVisible();
+});
+
+test('marketing theme handoff is consumed and persisted by the app', async ({ page }) => {
+  await page.goto('/?theme=holiday');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'holiday');
+  expect(new URL(page.url()).searchParams.get('theme')).toBeNull();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'holiday');
 });

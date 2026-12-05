@@ -24,6 +24,7 @@ The app requirements are distilled from David Valentin's `Ten15 Men executive su
 - Prayer board with visibility controls and praise updates
 - Testimony submission and approval
 - Crisis/basic-needs/Bible/discipleship resources
+- Light, Dark, Sanctuary, and Holiday themes across the marketing site and app
 - Tenant table foundation for later church white-labeling
 
 ## Local development
@@ -52,6 +53,7 @@ Vite proxies `/api` to the Worker.
 ```bash
 pnpm typecheck
 pnpm test
+pnpm migrate:local
 pnpm test:e2e
 pnpm build
 ```

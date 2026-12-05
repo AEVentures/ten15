@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { FaithStatus, GroupInterest } from '../shared/types';
 import { api, ApiClientError, type IntakeResult } from './api';
+import { ThemePicker } from './ThemePicker';
 
 const interestOptions: Array<{ value: GroupInterest; label: string; description: string }> = [
   { value: 'veterans', label: 'Veterans', description: 'Men who served and men who want to support them' },
@@ -93,6 +94,7 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
   if (result) {
     return (
       <main className="shell narrow">
+        <ThemePicker floating />
         <section className="card hero-card">
           <span className="mark large-mark" aria-hidden="true">✝</span>
           <p className="eyebrow">Request received</p>
@@ -111,6 +113,7 @@ export function Onboarding({ onAuthenticated }: { onAuthenticated: () => void })
 
   return (
     <main className="shell">
+      <ThemePicker floating />
       <section className="hero-card card">
         <p className="eyebrow">Ten15 Men's Prayer Group</p>
         <h1><span className="time-mark">10:15</span><span className="hero-title">You are not alone.</span></h1>
