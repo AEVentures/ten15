@@ -3,6 +3,7 @@
 A daily prayer and discipleship brotherhood at **10:15 AM Eastern**. Groups never exceed six men.
 
 Live marketing site: https://aeventures.github.io/ten15/
+Live app: https://ten15-app.mccastellano.workers.dev/
 
 A project of [Teeotu Inc](https://teeotu.com).
 
@@ -57,7 +58,7 @@ pnpm build
 
 ## Deployment
 
-Deployment is intentionally not automatic yet because the Cloudflare account/database need to be chosen.
+Production is deployed to the `mccastellano` Cloudflare account with the D1 database ID committed in `wrangler.jsonc`. The one-time database/secret setup has already been completed. For a fresh environment or disaster recovery:
 
 1. Authenticate Wrangler with the intended Cloudflare account.
 2. Create the D1 database:
