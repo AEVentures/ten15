@@ -128,7 +128,7 @@ export function registerMemberRoutes(app: Hono<{ Bindings: WorkerEnv }>): void {
       : null;
     const today = easternDate();
     const devotional = await c.env.DB.prepare(
-      `SELECT * FROM devotionals WHERE tenant_id = ? AND date <= ? ORDER BY date DESC LIMIT 1`
+      `SELECT * FROM devotionals WHERE tenant_id = ? AND date = ? ORDER BY date DESC LIMIT 1`
     ).bind(DEFAULT_TENANT_ID, today).first<DevotionalRow>();
 
     const payload: Dashboard = {
